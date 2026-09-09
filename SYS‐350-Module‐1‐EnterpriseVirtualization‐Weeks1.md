@@ -3,7 +3,7 @@
 
 ## Initial check:
 
-`### _lsmod | grep kvm_`
+` lsmod | grep kvm`
 
 ###  _`grep -E 'vmx|svm' /proc/cpuinfo | head -5`_
 
