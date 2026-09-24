@@ -1,6 +1,6 @@
 # Task 1: Create and apply Terraform configuration
 
-Terraform follows a consistent three-step workflow that you will use for every resource you manage:[[reference]](https://research.cyfidant.com/sys350//module2-lecture.html#ref-4)
+Terraform follows a consistent three-step workflow that you will use for every resource you manage:
 
 ## 1. Plan
 
@@ -58,7 +58,9 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 ```
+* ## terraform.tfvars
 
+<img width="327" height="138" alt="image" src="https://github.com/user-attachments/assets/aab4df95-ece0-485d-9cbf-fdb8cc4f630a" />
 
 ***
 
