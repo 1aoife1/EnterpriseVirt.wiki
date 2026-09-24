@@ -2,7 +2,7 @@
 
 Before creating the Windows Server VM, verify that KVM, libvirt, Terraform, and the required Windows Server image are available.
 
-### Dependency and image check:
+### Dependency and image check
 
 ```bash
 kvm-ok
@@ -11,37 +11,33 @@ terraform version
 ls -lh /opt/images/
 ```
 
-* ### kvm-ok
+### `kvm-ok`
 
-[INSERT SCREENSHOT]
+<img width="306" height="35" alt="image" src="https://github.com/user-attachments/assets/6ce215ab-988b-4a2f-b717-5e5653ba833b" />
 
-* ### systemctl status libvirtd --no-pager
+### `systemctl status libvirtd --no-pager`
 
-[INSERT SCREENSHOT]
+<img width="607" height="237" alt="image" src="https://github.com/user-attachments/assets/cefc86f5-af61-4c2c-82b0-993ce169b77e" />
 
-* ### terraform version
+### `terraform version`
 
-[INSERT SCREENSHOT]
+<img width="507" height="85" alt="image" src="https://github.com/user-attachments/assets/b072c90c-d21e-40ff-90e0-cee3ce682e93" />
 
-* ### ls -lh /opt/images/
+### `ls -lh /opt/images/`
 
-[INSERT SCREENSHOT]
+<img width="436" height="43" alt="image" src="https://github.com/user-attachments/assets/27d85e28-b4bd-48a1-ab0d-fd28a3db764e" />
 
-The Windows Server 2025 image used for this lab is stored at:
+The Windows Server 2025 image is stored at:
 
 ```text
 /opt/images/win2k25.qcow2
 ```
-
-The Windows 11 image was not downloaded during this portion of the lab because there was insufficient disk space. The partial download was removed so that the Windows Server configuration could be completed.
 
 ---
 
 # Task 2: Create the Windows Server Terraform configuration
 
 The Windows Server configuration is stored in its own Terraform directory so that it has an independent Terraform state.
-
-The directory structure is:
 
 ```text
 sys350-infra/
@@ -52,7 +48,7 @@ sys350-infra/
 │   └── terraform.tfvars
 ```
 
-### Config syntax for variables.tf:
+### `variables.tf`
 
 ```hcl
 variable "student_name" {
@@ -90,7 +86,7 @@ variable "vm_name" {
 }
 ```
 
-### Config syntax for main.tf:
+### `main.tf`
 
 ```hcl
 terraform {
@@ -213,7 +209,7 @@ resource "libvirt_domain" "windows_server" {
 }
 ```
 
-### Config syntax for outputs.tf:
+### `outputs.tf`
 
 ```hcl
 output "vm_name" {
@@ -225,7 +221,7 @@ output "vnc_display" {
 }
 ```
 
-### Config syntax for terraform.tfvars:
+### `terraform.tfvars`
 
 ```hcl
 student_name = "aoife"
@@ -235,47 +231,39 @@ ram_size     = 2097152
 vm_name      = "dc1"
 ```
 
-The `student_name` variable creates a student-specific prefix for the VM and copied QCOW2 image.
+The `student_name` variable creates a student-specific name for the VM and copied QCOW2 image.
 
 ---
 
 # Task 3: Initialize and validate the Terraform configuration
 
-Before applying the configuration, Terraform must be initialized and the configuration validated.
+Before applying the configuration, Terraform must be initialized and validated.
 
-### Key Commands:
+### Key Commands
 
 ```bash
-# Format the Terraform configuration
 terraform fmt
-
-# Initialize the working directory and download the required provider
 terraform init
-
-# Validate the Terraform configuration
 terraform validate
-
-# Preview the resources that Terraform will create
 terraform plan
 ```
 
-* ### terraform fmt
+### `terraform fmt`
+
+<img width="312" height="19" alt="image" src="https://github.com/user-attachments/assets/3255e865-790f-48e9-a8f6-4cf941f6aee6" />
+
+### `terraform init`
+
+<img width="442" height="185" alt="image" src="https://github.com/user-attachments/assets/df0a6fc8-a3fc-4f24-a78c-19715da890ad" />
+
+### `terraform validate`
 
 [INSERT SCREENSHOT]
 
-* ### terraform init
+### `terraform plan`
 
-[INSERT SCREENSHOT]
-
-* ### terraform validate
-
-[INSERT SCREENSHOT]
-
-* ### terraform plan
-
-[INSERT SCREENSHOT]
-
-The Terraform configuration successfully passed formatting, validation, and planning.
+<img width="382" height="51" alt="image" src="https://github.com/user-attachments/assets/4b0a2326-a002-420e-b817-c1dfe68c6448" />
+The configuration successfully passed formatting, validation, and planning.
 
 ---
 
@@ -283,63 +271,58 @@ The Terraform configuration successfully passed formatting, validation, and plan
 
 Apply the Terraform configuration to create the Windows Server VM.
 
-### terraform apply:
+### `terraform apply`
 
 ```bash
 terraform apply
 ```
 
-[INSERT SCREENSHOT OF SUCCESSFUL APPLY]
+<img width="610" height="313" alt="image" src="https://github.com/user-attachments/assets/fa9f3b9f-37dd-49a1-8f37-20f4541d3c70" />
 
-Terraform successfully created the Windows Server VM.
-
-The VM name is:
+Terraform created the Windows Server VM:
 
 ```text
 aoife-dc1
 ```
 
-The VM uses the Windows Server 2025 QCOW2 image copied into the libvirt image directory.
+The VM uses a copied version of the Windows Server 2025 QCOW2 image.
 
 ---
 
 # Task 5: Verify the Windows Server VM
 
-After applying the Terraform configuration, the VM can be inspected using `virsh`.
+After applying the configuration, the VM can be inspected with `virsh`.
 
-### Check the VM IP address:
+### Check the VM IP address
 
 ```bash
 virsh domifaddr aoife-dc1
 ```
 
-[INSERT SCREENSHOT]
-
-The VM received the IP address:
+<img width="418" height="53" alt="image" src="https://github.com/user-attachments/assets/e0d9cc10-9d70-4f33-b057-ca72bb56b3d9" />
+The VM received:
 
 ```text
 192.168.122.8
 ```
 
-The VM uses libvirt's default NAT network.
-
-### Verify the VM state:
+### Verify the VM state
 
 ```bash
 virsh list --all
 ```
 
-[INSERT SCREENSHOT]
+<img width="362" height="59" alt="image" src="https://github.com/user-attachments/assets/498d8932-42e8-45e4-80eb-9a378443d8b1" />
 
 The Windows Server VM appears as running.
 
-### Verify the VM's display configuration:
+### Verify the display configuration
 
 ```bash
 virsh dumpxml aoife-dc1 | grep -A8 "<graphics"
 ```
 
-[INSERT SCREENSHOT]
+<img width="543" height="118" alt="image" src="https://github.com/user-attachments/assets/f48cf698-59c1-495d-ab87-8950645ad858" />
 
 The output shows:
 
@@ -347,51 +330,49 @@ The output shows:
 <graphics type='spice' port='5900' autoport='yes' listen='0.0.0.0'>
 ```
 
-This confirms that the VM is configured to use SPICE graphics.
+This confirms that the VM uses SPICE graphics.
 
-### Verify the copied QCOW2 image:
+### Verify the copied QCOW2 image
 
 ```bash
 ls -lh /var/lib/libvirt/images/
 ```
 
-[INSERT SCREENSHOT]
+<img width="434" height="56" alt="image" src="https://github.com/user-attachments/assets/3cf845e0-35ed-40d5-9447-c82faafd076d" />
 
-Terraform copied the Windows Server image into the libvirt image directory using the student-specific VM name.
+The student-specific copied image is stored in the libvirt image directory.
 
-### Verify the original course image:
+### Verify the original course image
 
 ```bash
 ls -lh /opt/images/win2k25.qcow2
 ```
 
-[INSERT SCREENSHOT]
+<img width="457" height="35" alt="image" src="https://github.com/user-attachments/assets/05c5c89a-a40b-4f7f-8208-732af3d2e6e2" />
 
-The original Windows Server image remains stored in `/opt/images/`.
+The original image remains in `/opt/images/`.
 
 ---
 
 # Task 6: Troubleshoot VM display access
 
-The Terraform configuration uses SPICE rather than VNC.
+The VM is configured for SPICE rather than VNC.
 
-An attempt was made to use:
+An attempt to retrieve a VNC display was made:
 
 ```bash
 virsh vncdisplay aoife-dc1
 ```
 
-[INSERT SCREENSHOT]
+<img width="399" height="46" alt="image" src="https://github.com/user-attachments/assets/b074f4ad-ca4f-4b95-9e17-c12870ab4eb1" />
 
-The command failed to return a VNC display because the VM is configured with SPICE graphics.
+The command failed because the VM does not have a VNC graphics port configured.
 
 The SPICE configuration was confirmed with:
 
 ```bash
 virsh dumpxml aoife-dc1 | grep -A8 "<graphics"
 ```
-
-The result showed:
 
 ```text
 <graphics type='spice' port='5900' autoport='yes' listen='0.0.0.0'>
@@ -401,9 +382,9 @@ The result showed:
 
 # Task 7: Verify SPICE connectivity
 
-The Windows Server VM was configured to use SPICE for graphical access. Since the Linux host was being accessed through a non-graphical SSH session, the SPICE viewer could not be launched directly from the terminal.
+The Linux host was being accessed through a non-graphical SSH session, so the SPICE viewer could not be launched directly from the terminal.
 
-First, check whether `remote-viewer` is installed:
+### Check for `remote-viewer`
 
 ```bash
 which remote-viewer
@@ -411,23 +392,23 @@ which remote-viewer
 
 No output was returned, indicating that `remote-viewer` was not installed on the Linux host.
 
-The SPICE port was then checked with:
+### Check the SPICE port
 
 ```bash
 sudo ss -lntp | grep 5900
 ```
 
-[INSERT SCREENSHOT]
+<img width="534" height="33" alt="image" src="https://github.com/user-attachments/assets/4023e1b5-2c6b-4d09-a615-d384a87e4d4f" />
 
-The command showed that the SPICE service was listening on port `5900`.
+The SPICE service was listening on port `5900`.
 
-The IP addresses of the Linux host were checked with:
+### Check the Linux host IP
 
 ```bash
 hostname -I
 ```
 
-[INSERT SCREENSHOT]
+<img width="480" height="31" alt="image" src="https://github.com/user-attachments/assets/e51b3f86-c43b-44b7-8bf1-9822b2851ea9" />
 
 The relevant host IP address was:
 
@@ -435,13 +416,13 @@ The relevant host IP address was:
 192.168.3.208
 ```
 
-The Windows workstation was then used to test connectivity to the SPICE port:
+### Test connectivity from Windows
 
 ```powershell
 Test-NetConnection 192.168.3.208 -Port 5900
 ```
 
-[INSERT SCREENSHOT]
+<img width="336" height="178" alt="image" src="https://github.com/user-attachments/assets/2ac64d80-f4cb-4199-8a6c-2140a7a1be06" />
 
 The result showed:
 
@@ -449,15 +430,13 @@ The result showed:
 TcpTestSucceeded : True
 ```
 
-This confirmed that the Windows workstation could reach the SPICE service running on the Linux host.
+This confirmed that the Windows workstation could reach the SPICE service.
 
 ---
 
 # Task 8: Access the Windows Server through SPICE
 
-Because the Linux host did not have a graphical display available through the SSH session, the SPICE graphical console was accessed from the Windows workstation instead.
-
-Remote Viewer was installed on the Windows workstation.
+Because the Linux host did not have a graphical display available through the SSH session, Remote Viewer was used from the Windows workstation.
 
 The SPICE connection was opened using:
 
@@ -465,44 +444,40 @@ The SPICE connection was opened using:
 spice://192.168.3.208:5900
 ```
 
-[INSERT SCREENSHOT OF REMOTE VIEWER]
+<img width="624" height="366" alt="image" src="https://github.com/user-attachments/assets/e164cfcd-3ac6-44ef-b315-91f047ccfc5b" />
 
 The Windows Server graphical console successfully opened through SPICE.
 
-The Windows Server credentials provided by the assignment were used to log in:
+The assignment credentials were used to log in:
 
 ```text
 Username: Administrator
 Password: ChamplainWaze!
 ```
 
-[INSERT SCREENSHOT OF WINDOWS SERVER]
-
-The successful connection confirmed that the Windows Server VM was running and accessible through its SPICE graphical console.
-
 ---
 
 # Task 9: Verify the Windows Server VM
 
-After successfully accessing the Windows Server, the VM was verified from the Linux host using `virsh`.
+The VM was verified from the Linux host using `virsh`.
 
-### Check the VM state:
+### Check the VM state
 
 ```bash
 virsh list --all
 ```
 
-[INSERT SCREENSHOT]
+<img width="345" height="52" alt="image" src="https://github.com/user-attachments/assets/2b370120-b96d-4084-b8f2-78040d33baeb" />
 
 The `aoife-dc1` VM was shown as running.
 
-### Check the VM IP address:
+### Check the VM IP address
 
 ```bash
 virsh domifaddr aoife-dc1
 ```
 
-[INSERT SCREENSHOT]
+<img width="428" height="50" alt="image" src="https://github.com/user-attachments/assets/aae49a3a-6f94-48d8-b178-9d59b0726ba0" />
 
 The VM was assigned:
 
@@ -510,153 +485,96 @@ The VM was assigned:
 192.168.122.8
 ```
 
-The address is on libvirt's default NAT network.
-
-### Verify the SPICE configuration:
+### Verify the SPICE configuration
 
 ```bash
 virsh dumpxml aoife-dc1 | grep -A8 "<graphics"
 ```
 
-[INSERT SCREENSHOT]
+<img width="485" height="108" alt="image" src="https://github.com/user-attachments/assets/295566f7-19b6-48d3-9e22-023f67d3202e" />
 
-The output showed:
-
-```text
-<graphics type='spice' port='5900' autoport='yes' listen='0.0.0.0'>
-```
-
-This confirms that the VM is using SPICE rather than VNC.
-
-An attempt was also made to retrieve a VNC display:
-
-```bash
-virsh vncdisplay aoife-dc1
-```
-
-The command returned an error indicating that a VNC port could not be obtained. This was expected because the VM's graphics configuration uses SPICE.
+The VM is configured to use SPICE on port `5900`.
 
 ---
 
 # Task 10: Verify Terraform outputs
 
-The Terraform configuration contains outputs for the VM name and the VNC display command required by the assignment.
+The configuration contains outputs for the VM name and VNC display command.
 
-The configuration was applied again after creating `outputs.tf`:
+After creating `outputs.tf`, the configuration was applied again:
 
 ```bash
 terraform apply
 ```
 
-[INSERT SCREENSHOT OF SUCCESSFUL APPLY]
+<img width="570" height="272" alt="image" src="https://github.com/user-attachments/assets/7dbca09e-fd71-4c5e-96fe-a5635a9afe00" />
 
-Terraform successfully displayed the configured outputs.
+The configured outputs were displayed successfully.
 
-The outputs can also be viewed directly with:
+<img width="331" height="41" alt="image" src="https://github.com/user-attachments/assets/be72e3b8-ad89-4b7f-a620-bc6d62dbb1f7" />
 
-```bash
-terraform output
-```
-
-[INSERT SCREENSHOT]
-
-The VM name output identifies the student-specific VM:
+The VM name output is:
 
 ```text
 aoife-dc1
 ```
 
-The `vnc_display` output displays the required `virsh vncdisplay` command.
-
-Although the assignment requires this output, the actual VM graphical configuration uses SPICE, as confirmed by `virsh dumpxml`.
+The `vnc_display` output provides the required `virsh vncdisplay` command. The VM itself uses SPICE, as confirmed by the domain XML.
 
 ---
 
 # Task 11: Verify the copied QCOW2 image
 
-Terraform uses a `terraform_data` resource to copy the original Windows Server QCOW2 image into the libvirt image directory.
+Terraform uses `terraform_data` to copy the course-provided QCOW2 image into the libvirt image directory.
 
-The copied image can be checked with:
+### Check the copied image
 
 ```bash
 ls -lh /var/lib/libvirt/images/
 ```
 
-[INSERT SCREENSHOT]
+<img width="459" height="54" alt="image" src="https://github.com/user-attachments/assets/feb2d1a8-6e45-4bbb-b0e5-e5c29a5e8e48" />
 
-The student-specific copied image should appear as:
+The copied image is:
 
 ```text
 aoife-dc1.qcow2
 ```
 
-The original course image can be checked with:
+### Check the original image
 
 ```bash
 ls -lh /opt/images/win2k25.qcow2
 ```
 
-[INSERT SCREENSHOT]
+<img width="464" height="36" alt="image" src="https://github.com/user-attachments/assets/ab31849e-98f7-4720-a011-53147f0c37c1" />
 
-The original image remains in `/opt/images/`.
-
-This demonstrates that Terraform uses a copy of the course-provided image rather than modifying the original file.
+The original image remains in `/opt/images/`, while Terraform uses the copied image for the VM.
 
 ---
 
 # Task 12: Destroy the Windows Server resources
 
-Terraform can remove the Windows Server VM and the copied QCOW2 image using the destroy operation.
+Terraform can remove the Windows Server VM and the copied QCOW2 image.
 
-### terraform destroy:
+### `terraform destroy`
 
 ```bash
 terraform destroy
 ```
 
-[INSERT SCREENSHOT OF SUCCESSFUL DESTROY]
+<img width="604" height="188" alt="image" src="https://github.com/user-attachments/assets/682800c3-c964-40af-8b4d-88721e584372" />
 
-The destroy operation removes the Terraform-managed Windows Server VM.
+<img width="612" height="195" alt="image" src="https://github.com/user-attachments/assets/fe20f15b-d096-4953-8381-9bda2537f54a" />
 
-The `terraform_data.disk` destroy provisioner also removes the student-specific copied QCOW2 image from the libvirt image directory.
+The destroy operation removes the Terraform-managed VM. The `terraform_data.disk` destroy provisioner removes the student-specific copied QCOW2 image.
 
-### Verify the VM was removed:
-
-```bash
-virsh list --all
-```
-
-[INSERT SCREENSHOT]
-
-The `aoife-dc1` VM should no longer be running.
-
-### Verify the copied disk was removed:
-
-```bash
-ls -lh /var/lib/libvirt/images/
-```
-
-[INSERT SCREENSHOT]
-
-The `aoife-dc1.qcow2` copied image should no longer be present.
-
-### Verify the original image remains:
-
-```bash
-ls -lh /opt/images/win2k25.qcow2
-```
-
-[INSERT SCREENSHOT]
-
-The original Windows Server 2025 image remains in `/opt/images/` because the Terraform destroy provisioner only removes the copied image.
 
 ---
 
 # Task 13: GitHub repository
 
-The Windows Server Terraform configuration is stored under the `sys350-infra` repository.
-
-The Windows Server directory contains:
+The Windows Server Terraform configuration is stored in the `sys350-infra` repository.
 
 ```text
 windows-server/
@@ -666,36 +584,33 @@ windows-server/
 └── terraform.tfvars
 ```
 
-The `.gitignore` excludes Terraform-generated files while keeping the Terraform configuration and `terraform.tfvars` available for the assignment.
+The `.gitignore` excludes Terraform-generated files while keeping the required Terraform configuration and `terraform.tfvars`.
 
-### Check Git status:
+### Check Git status
 
 ```bash
 git status
 ```
 
-[INSERT SCREENSHOT]
-
-### Add the configuration:
+### Add the configuration
 
 ```bash
 git add .
 ```
 
-### Commit the configuration:
+### Commit the configuration
 
 ```bash
 git commit -m "Add Windows Server Terraform configuration"
 ```
 
-[INSERT SCREENSHOT]
 
-### Push the repository:
+### Push the repository
 
 ```bash
 git push
 ```
 
-[INSERT SCREENSHOT]
+<img width="613" height="196" alt="image" src="https://github.com/user-attachments/assets/7f4a67fb-269d-4c5c-92ca-b4a3ab54495e" />
 
-The Windows Server Terraform configuration is now documented and prepared for submission as part of the `sys350-infra` repository.
+The Windows Server portion of the Terraform assignment is documented in the `sys350-infra` repository.
